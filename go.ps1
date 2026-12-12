@@ -21,3 +21,6 @@ Write-Host "Compile OK" -ForegroundColor Green
 if ($Deploy) {
     ant -f D:\Documents\GitHub\SandalesCuire\build.xml deploy
 }
+
+ & "D:\don't touch\PostgreSQL\18\bin\pg_ctl.exe" -D "D:\don't touch\PostgreSQL\18\data" -l "D:\don't touch\PostgreSQL\18\data\demarrage.log" stop
+ & "D:\don't touch\PostgreSQL\18\bin\pg_ctl.exe" -D "D:\don't touch\PostgreSQL\18\data" -l "D:\don't touch\PostgreSQL\18\data\demarrage.log" start

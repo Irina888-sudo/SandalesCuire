@@ -81,7 +81,7 @@ cd "D:\don't touch\wildfly-10.1.0.Final\bin"
 .\standalone.bat
 
 
-Alea : j'applique l'euro le plus recent 8 sur la recapitulation somme si la date est inferieur a aujourdh'ui
+Alea : j'applique l'euro le plus recent  sur la recapitulation somme si la date est inferieur a aujourdh'ui
 
 Fichier touche : TauxDeCange
 
@@ -89,6 +89,7 @@ Fonction toucher :  public static double getLastTaux(Connection c, String daty, 
         return getTauxAtDate(c, daty, iddevise);
     }
 
+Affichage : VenteListe.jsp
 
 ---------------------------------------------------------------------------------
 

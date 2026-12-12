@@ -6,7 +6,6 @@
 
 <%@page import="vente.VenteLib"%>
 <%@page import="vente.Vente"%>
-<%@ page import="bean.ClassMAPTable" %>
 <%@page import="utilitaire.Utilitaire"%>
 <%@page import="affichage.PageRecherche"%>
 <%@ page import="java.time.LocalDate" %>
@@ -17,6 +16,7 @@
 <%@ page import="java.sql.Date" %>
 <%@ page import="java.util.Map" %>
 <%@ page import="java.util.HashMap" %>
+<%@ page import="vente.Vente" %>
 <%@ page import="affichage.Liste" %>
 <%@ page import="bean.TypeObjet" %>
 <%@ page import="java.time.ZoneId" %>
@@ -25,8 +25,6 @@
 <%@ page import="user.UserEJB" %>
 <%@ page import="annexe.Point" %>
 <%@ page import="magasin.Magasin" %>
-<%@ page import="bean.AdminGen" %>
-<%@ page import="change.TauxDeChange" %>
 
 <% try{
     UserEJB us = (user.UserEJB) session.getValue("u");
@@ -44,6 +42,10 @@
     LocalDate today = LocalDate.now();
     LocalDate monday = today.with(previousOrSame(MONDAY));
     LocalDate sunday = today.with(nextOrSame(SUNDAY));
+
+
+
+
 
     if (request.getParameter("devise") != null && request.getParameter("devise").compareToIgnoreCase("") != 0) {
         bc.setNomTable(request.getParameter("devise"));
@@ -75,7 +77,7 @@
         }
     }
 //    pr.setAWhere(pr.getAWhere()+ " order by daty desc");
-    pr.setTitre("Liste des factures client — MODIFIÉ PAR Mihaja");
+    pr.setTitre("Liste des factures client");
     pr.setUtilisateur(us);
     pr.setLien((String) session.getValue("lien"));
     pr.setApres("vente/vente-liste.jsp");
@@ -112,6 +114,8 @@
     pr.getFormu().getChamp("heureSaisie1").setType("time");
     pr.getFormu().getChamp("heureSaisie2").setType("time");
 
+
+
 //    pr.getFormu().getChamp("montantttc1").setLibelle("Montant TTC Min");
 //    pr.getFormu().getChamp("montantttc2").setLibelle("Montant TTC Max");
 //    pr.getFormu().getChamp("montantpaye1").setLibelle("Montant pay&eacute; Min");
@@ -123,6 +127,8 @@
 
     pr.getFormu().getChamp("datyprevu1").setLibelle("&Eacute;ch&eacute;ance Min");
     pr.getFormu().getChamp("datyprevu2").setLibelle("&Eacute;ch&eacute;ance Max");
+
+
 
     TypeObjet prov = new TypeObjet();
     prov.setNomTable("province");
@@ -146,9 +152,8 @@
 
     pr.getFormu().changerEnChamp(liste);
     pr.creerObjetPage(libEntete, colSomme);
-    ClassMAPTable[] facturesPage = pr.getListe();
 
-    Map<String,String> lienTab=new HashMap<String,String>();
+    Map<String,String> lienTab=new HashMap();
     lienTab.put("modifier",pr.getLien() + "?but=vente/vente-modif.jsp");
     lienTab.put("Valider",pr.getLien() + "?&classe=vente.Vente&but=apresTarif.jsp&bute=vente/vente-fiche.jsp&acte=valider"+pr.getFormu().getChamp("id").getValeur()+"");
     lienTab.put("Livrer",pr.getLien() + "?but=bondelivraison-client/apresLivraisonFacture.jsp&bute=vente/encaissement-modif.jsp" + pr.getFormu().getChamp("id").getValeur()+"");
@@ -159,72 +164,6 @@
     String[] colonneLien = {"id"};
     String[] enteteRecap = {"","Nombres","Somme des montants TTC","Somme des montants pay&eacute;s","Somme des montants restants","Somme TTC (Ar)","Somme pay&eacute; (Ar)","Somme restant (Ar)"};
     pr.getTableauRecap().setLibeEntete(enteteRecap);
-
-    // ---------------------------------------
-    // Calcul des sommes de la page actuelle
-    // (indices : 0=TTC, 1=paye, 2=reste, 3=TTC Ar, 4=paye Ar, 5=reste Ar)
-    double[] sommesPage = new double[colSomme.length];
-
-    if (facturesPage != null && facturesPage.length > 0) {
-        for (int i = 0; i < facturesPage.length; i++) {
-            if (!(facturesPage[i] instanceof VenteLib)) {
-                continue;
-            }
-
-            VenteLib facture = (VenteLib) facturesPage[i];
-            sommesPage[0] += facture.getMontantttc();
-            sommesPage[1] += facture.getMontantpaye();
-            sommesPage[2] += facture.getMontantreste();
-
-            String idDevise = facture.getIdDevise();
-            if ("EUR".equalsIgnoreCase(idDevise)) {
-                String dateFacture = null;
-                java.sql.Date daty = facture.getDaty();
-                // FIX : nom different de "today" (LocalDate) declare plus haut
-                java.sql.Date aujourdhui = new java.sql.Date(System.currentTimeMillis());
-
-                if (daty != null && daty.before(aujourdhui)) {
-                    dateFacture = daty.toString();
-                }
-
-                double tauxEuro = TauxDeChange.getTauxAtDate(dateFacture, "EUR");
-                sommesPage[3] += facture.getMontantttc() * tauxEuro;
-                sommesPage[4] += facture.getMontantpaye() * tauxEuro;
-                sommesPage[5] += facture.getMontantreste() * tauxEuro;
-            } else {
-                sommesPage[3] += facture.getMontantTtcAr();
-                sommesPage[4] += facture.getMontantpayeAr();
-                sommesPage[5] += facture.getMontantresteAr();
-            }
-        }
-    }
-
-    String[] enteteRecapPage = {
-        "Périmètre",
-        "Nombre de factures",
-        "Somme TTC",
-        "Somme payée",
-        "Somme restante",
-        "Somme TTC (Ar)",
-        "Somme payée (Ar)",
-        "Somme restante (Ar)"
-    };
-
-    java.text.DecimalFormat formatMontant = new java.text.DecimalFormat("#,##0.00");
-
-    String[][] donneesRecapPage = new String[1][8];
-
-    donneesRecapPage[0][0] = "Page actuelle";
-    donneesRecapPage[0][1] = String.valueOf(facturesPage == null ? 0 : facturesPage.length);
-
-    for (int i = 0; i < sommesPage.length; i++) {
-        donneesRecapPage[0][i + 2] = formatMontant.format(sommesPage[i]);
-    }
-
-    // Deuxieme tableau recap (page actuelle)
-    affichage.TableauRecherche tableauRecapPage =
-        new affichage.TableauRecherche(donneesRecapPage, enteteRecapPage);
-
     pr.getTableau().setLien(lienTableau);
     pr.getTableau().setColonneLien(colonneLien);
     pr.getTableau().setLibelleAffiche(libEnteteAffiche);
@@ -308,22 +247,13 @@
             </div>
 
         </form>
+        <%
+            out.println(pr.getTableauRecap().getHtml());%>
+        <br>
 
-<%
-    // Premier recapitulatif : sommes existantes
-    out.println(pr.getTableauRecap().getHtml());
-
-    // Deuxieme recapitulatif : sommes de la page actuelle
-    out.println(tableauRecapPage.getHtml());
-%>
-
-<br>
-
-<%
-    // Affichage du tableau principal des factures
-    out.println(pr.getTableau().getHtml());
-%>
-
+        <%
+            out.println(pr.getTableau().getHtml());
+        %>
         <div class="row justify-content-center d-none">
             <div class="col-md-12 d-flex justify-content-right">
                 <div class="box box-primary">
@@ -427,18 +357,40 @@
         var exportButton = document.getElementById("export-btn-excel");
         exportButton.href = exportUrl;
     }
+    function exportReportingJournalier() {
+        // Récupération des champs
+        var daty1Value = document.getElementById("daty1").value;
+        var daty2Value = document.getElementById("daty2").value;
+        var idValue = document.getElementById("id").value;
+        var designationValue = document.getElementById("designation").value;
+        var idClientLibValue = document.getElementById("idClientLib").value;
+        // var idModePaiementValue = document.getElementById("idmodepaiement").value;
+
+        var exportUrl = "${pageContext.request.contextPath}/ExportPDF?action=reporting_journalier"
+            + "&daty1=" + encodeURIComponent(daty1Value)
+            + "&daty2=" + encodeURIComponent(daty2Value)
+            + "&id=" + encodeURIComponent(idValue)
+            + "&designation=" + encodeURIComponent(designationValue)
+            + "&idClientLib=" + encodeURIComponent(idClientLibValue);
+        // + "&idmodepaiement=" + encodeURIComponent(idModePaiementValue);
+
+
+        var exportButton = document.getElementById("reporting-journalier");
+        exportButton.href = exportUrl;
+    }
 
     document.getElementById("export-btn").addEventListener("click", exportPDF);
     document.getElementById("export-btn-encaissement").addEventListener("click", exportPDFEncaisser);
     document.getElementById("export-btn-details").addEventListener("click", exportPDFAvecDetails);
     document.getElementById("export-btn-excel").addEventListener("click", exportExcel);
-    // FIX : listener "reporting-journalier" retire (le bouton n'existe pas -> erreur JS)
+    var reportingJournalier = document.getElementById("reporting-journalier");
+    if (reportingJournalier) {
+        reportingJournalier.addEventListener("click", exportReportingJournalier);
+    }
 </script>
 <%
-    } catch(Exception e) {
-    e.printStackTrace();
-    out.println("<pre>");
-    e.printStackTrace(new java.io.PrintWriter(out));
-    out.println("</pre>");
-}
+    }catch(Exception e){
+
+        e.printStackTrace();
+    }
 %>
