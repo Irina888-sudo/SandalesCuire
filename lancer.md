@@ -81,13 +81,19 @@ cd "D:\don't touch\wildfly-10.1.0.Final\bin"
 .\standalone.bat
 
 
-if resultat par est plus petit que getList 
-ca n'affiche pas le somme dans la page
+Alea : if resultat par est plus petit que getList 
+ca n'affiche pas le somme par page dans la page 
+
+Fichier touche : PageRecherche.java
+
+Fonction toucher :  
 
 
 ---------------------------------------------------------------------------------
 
-
-
 .\go.ps1 : compile + jar. Pas de deploy.
 .\go.ps1 -Deploy : compile + jar + deploy.
+
+
+
+
