@@ -83,3 +83,11 @@ cd "D:\don't touch\wildfly-10.1.0.Final\bin"
 
 if resultat par est plus petit que getList 
 ca n'affiche pas le somme dans la page
+
+
+---------------------------------------------------------------------------------
+
+
+
+.\go.ps1 : compile + jar. Pas de deploy.
+.\go.ps1 -Deploy : compile + jar + deploy.
