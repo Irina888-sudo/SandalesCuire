@@ -93,8 +93,7 @@ Affichage : VenteListe.jsp
 
 ---------------------------------------------------------------------------------
 
-.\go.ps1 : compile + jar. Pas de deploy.
-.\go.ps1 -Deploy : compile + jar + deploy.
+.\go.ps1 -Db -Deploy
 
 
 

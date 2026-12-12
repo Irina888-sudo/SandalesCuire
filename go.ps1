@@ -1,4 +1,4 @@
-param([switch]$Deploy)
+param([switch]$Deploy)param([switch]$Deploy, [switch]$Db)
 
 $lib = "D:\Documents\GitHub\SandalesCuire\build-file\lib"
 $ejb = "D:\Documents\GitHub\SandalesCuire\build-file\socobis_war\WEB-INF\lib\socobis-ejb.jar"
@@ -18,9 +18,15 @@ if ($LASTEXITCODE -ne 0) { Write-Host "ERREUR jar" -ForegroundColor Red; exit 1 
 
 Write-Host "Compile OK" -ForegroundColor Green
 
+if ($Db) {
+    $pg   = "D:\don't touch\PostgreSQL\18"
+    $data = "$pg\data"
+    & "$pg\bin\pg_ctl.exe" restart -D $data -m fast -w -l "$data\demarrage.log"
+    if ($LASTEXITCODE -ne 0) { Write-Host "ERREUR postgres" -ForegroundColor Red; exit 1 }
+    Write-Host "Postgres OK" -ForegroundColor Green
+}
+
 if ($Deploy) {
     ant -f D:\Documents\GitHub\SandalesCuire\build.xml deploy
 }
 
- & "D:\don't touch\PostgreSQL\18\bin\pg_ctl.exe" -D "D:\don't touch\PostgreSQL\18\data" -l "D:\don't touch\PostgreSQL\18\data\demarrage.log" stop
- & "D:\don't touch\PostgreSQL\18\bin\pg_ctl.exe" -D "D:\don't touch\PostgreSQL\18\data" -l "D:\don't touch\PostgreSQL\18\data\demarrage.log" start
