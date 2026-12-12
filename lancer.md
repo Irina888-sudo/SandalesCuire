@@ -49,12 +49,11 @@ Stop-Process -Id (Get-NetTCPConnection -LocalPort 8080 -State Listen | Select-Ob
 
 -----------------------------------------------------------------------------------
  # 0. variables (refaire si nouvelle fenêtre PowerShell)
-$lib = "D:\Prog-aigledor\aigledornew\build-file\lib"
-$ejb = "D:\Prog-aigledor\aigledornew\build-file\socobis_war\WEB-INF\lib\socobis-ejb.jar"
-$f   = "D:\Prog-aigledor\aigledornew\build-file\lib\apj-core.jar.src\affichage\PageRecherche.java"
+$lib = "D:\Documents\GitHub\SandalesCuire\build-file\lib"
+$ejb = "D:\Documents\GitHub\SandalesCuire\build-file\socobis_war\WEB-INF\lib\socobis-ejb.jar"
+$f   = "D:\Documents\GitHub\SandalesCuire\build-file\lib\apj-core.jar.src\affichage\PageRecherche.java"
 
 # se placer dans le projet (out sera créé ici)
-cd D:\Prog-aigledor\aigledornew
 
 # 1. dossier out 
 mkdir out -Force
