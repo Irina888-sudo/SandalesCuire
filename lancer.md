@@ -81,12 +81,13 @@ cd "D:\don't touch\wildfly-10.1.0.Final\bin"
 .\standalone.bat
 
 
-Alea : if resultat par est plus petit que getList 
-ca n'affiche pas le somme par page dans la page 
+Alea : j'applique l'euro le plus recent 8 sur la recapitulation somme si la date est inferieur a aujourdh'ui
 
-Fichier touche : PageRecherche.java
+Fichier touche : TauxDeCange
 
-Fonction toucher :  
+Fonction toucher :  public static double getLastTaux(Connection c, String daty, String iddevise) throws Exception {
+        return getTauxAtDate(c, daty, iddevise);
+    }
 
 
 ---------------------------------------------------------------------------------
