@@ -25,8 +25,12 @@
 <%@ page import="user.UserEJB" %>
 <%@ page import="annexe.Point" %>
 <%@ page import="magasin.Magasin" %>
+<%@ page import="change.TauxDeChange" %>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="utilitaire.UtilDB" %>
 
 <% try{
+    System.out.println("REPERE 1 : page atteinte");
     UserEJB us = (user.UserEJB) session.getValue("u");
     VenteLib bc = new VenteLib();
     String[] etatVal = {"","1","11", "0"};
@@ -43,6 +47,21 @@
     LocalDate monday = today.with(previousOrSame(MONDAY));
     LocalDate sunday = today.with(nextOrSame(SUNDAY));
 
+    String dateAujourdhui = today.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+
+    Connection c = (new UtilDB()).GetConn();
+double tauxDeChange = 0;
+try {
+    tauxDeChange = TauxDeChange.getLastTaux(c, dateAujourdhui, "EUR");
+} finally {
+    if (c != null) c.close();
+}
+   
+    
+
+   
+    
+
 
 
 
@@ -56,7 +75,13 @@
     String[] listeInt = {"daty","datyprevu","montantttc","montantpaye","montantreste","montantTtcAr","montantpayeAr","montantresteAr","heureSaisie"};
     String[] libEntete = {"id", "datyprevu", "heureSaisie", "designation","idClientLib","idDevise","referencefacture","numerofacture","montantttc","montantpaye", "montantreste","montantTtcAr","montantpayeAr","montantresteAr","provincelib", "etatlib"};
     String[] libEnteteAffiche = {"Ref.", "Date", "Heure de Saisie", "D&eacute;signation","Client","devise","R&eacute;f&eacute;rence de la facture","Num&eacute;ro de la facture","Montant TTC","Montant Pay&eacute;","Montant restant","Montant TTC (Ar)","Montant pay&eacute; (Ar)","Montant restant (Ar)", "Zone", "&Eacute;tat"};
+    String[] nouventete = {"Nombres","Somme des montants TTC","Somme des montants payés", "Somme des montants restants", "Somme TTC (Ar)","Somme payé (Ar)","Somme restant (Ar)"};
+
     PageRecherche pr = new PageRecherche(bc, request, listeCrt, listeInt, 3, libEntete, libEntete.length);
+
+   
+
+
     if(request.getParameter("etat")!=null && request.getParameter("etat").compareToIgnoreCase("")!=0) {
         pr.setAWhere(" and etat=" + request.getParameter("etat"));
     }
@@ -153,6 +178,16 @@
     pr.getFormu().changerEnChamp(liste);
     pr.creerObjetPage(libEntete, colSomme);
 
+   System.out.println("REPERE 2 : creerObjetPage fini");
+double[] somme = pr.getRs().getSommeEtNombre();
+double[] sm = new double[somme.length];
+sm[0] = somme[somme.length - 1];
+for (int i = 0; i < somme.length - 1; i++) {
+    sm[i + 1] = somme[i] / tauxDeChange;
+}
+pr.setDataDirecte(nouventete, sm);
+System.out.println("REPERE 3 : taux = " + tauxDeChange);
+
     Map<String,String> lienTab=new HashMap();
     lienTab.put("modifier",pr.getLien() + "?but=vente/vente-modif.jsp");
     lienTab.put("Valider",pr.getLien() + "?&classe=vente.Vente&but=apresTarif.jsp&bute=vente/vente-fiche.jsp&acte=valider"+pr.getFormu().getChamp("id").getValeur()+"");
@@ -163,7 +198,9 @@
     String[] lienTableau = {pr.getLien() + "?but=vente/vente-fiche.jsp"};
     String[] colonneLien = {"id"};
     String[] enteteRecap = {"","Nombres","Somme des montants TTC","Somme des montants pay&eacute;s","Somme des montants restants","Somme TTC (Ar)","Somme pay&eacute; (Ar)","Somme restant (Ar)"};
+     
     pr.getTableauRecap().setLibeEntete(enteteRecap);
+   
     pr.getTableau().setLien(lienTableau);
     pr.getTableau().setColonneLien(colonneLien);
     pr.getTableau().setLibelleAffiche(libEnteteAffiche);
@@ -195,7 +232,9 @@
 <div class="content-wrapper">
     <section class="content-header">
         <h1><%= pr.getTitre() %></h1>
-    </section>
+
+
+</section>
     <section class="content">
         <form action="<%=pr.getLien()%>?but=<%= pr.getApres() %>" method="post" name="vente" id="vente">
             <%
@@ -389,8 +428,8 @@
     }
 </script>
 <%
-    }catch(Exception e){
-
-        e.printStackTrace();
-    }
+   }catch(Exception e){
+    out.println("Erreur : " + e);
+    e.printStackTrace();
+}
 %>
