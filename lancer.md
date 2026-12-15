@@ -81,7 +81,7 @@ cd "D:\don't touch\wildfly-10.1.0.Final\bin"
 .\standalone.bat
 
 
-Alea : j'applique l'euro le plus recent  sur la recapitulation somme si la date est inferieur a aujourdh'ui
+Alea : j'applique l'euro le plus recent  sur la recapitulation des  somme sur la page et tous les sommes  si la date est inferieur a aujourdh'ui
 
 Fichier touche : TauxDeCange
 
