@@ -28,6 +28,7 @@
 <%@ page import="change.TauxDeChange" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="utilitaire.UtilDB" %>
+<%@ page import="bean.AdminGen" %>
 
 <% try{
     System.out.println("REPERE 1 : page atteinte");
@@ -178,16 +179,96 @@ try {
     pr.getFormu().changerEnChamp(liste);
     pr.creerObjetPage(libEntete, colSomme);
 
-   System.out.println("REPERE 2 : creerObjetPage fini");
+  // Récupération des sommes calculées par PageRecherche
 double[] somme = pr.getRs().getSommeEtNombre();
-double[] sm = new double[somme.length];
-sm[0] = somme[somme.length - 1];
-for (int i = 0; i < somme.length - 1; i++) {
-    sm[i + 1] = somme[i] / tauxDeChange;
-}
-pr.setDataDirecte(nouventete, sm);
-System.out.println("REPERE 3 : taux = " + tauxDeChange);
 
+// Nombre de colonnes de sommes
+int nbSommes = colSomme.length;
+
+// Construction des deux lignes
+String[][] donneesRecap = new String[2][nbSommes + 2];
+
+// ==============================
+// 1. TOTAL : TOUTES LES PAGES
+// ==============================
+
+donneesRecap[0][0] = "Total";
+donneesRecap[0][1] = Utilitaire.formaterSansVirgule(
+    somme[nbSommes]
+);
+
+// ==============================
+// 2. PAGE ACTUELLE
+// ==============================
+
+donneesRecap[1][0] = "Page";
+donneesRecap[1][1] = Utilitaire.formaterSansVirgule(
+    pr.getListe().length
+);
+
+// Conversion des sommes des deux catégories
+for (int i = 0; i < nbSommes; i++) {
+
+    // Somme de toutes les pages
+    double total = somme[i];
+
+    // Somme de la page actuelle
+    double page = 0;
+
+    if (pr.getListe() != null && pr.getListe().length > 0) {
+        page = AdminGen.calculSommeDouble(
+            pr.getListe(),
+            colSomme[i]
+        );
+    }
+
+    // Conversion en EURO
+    total = total / tauxDeChange;
+    page = page / tauxDeChange;
+
+    // Formatage
+    donneesRecap[0][i + 2] =
+        Utilitaire.formaterAr(String.valueOf(total));
+
+    donneesRecap[1][i + 2] =
+        Utilitaire.formaterAr(String.valueOf(page));
+}
+
+// Construction du tableau HTML
+StringBuilder recapHtml = new StringBuilder();
+
+recapHtml.append("<div class='table-responsive'>");
+recapHtml.append("<table class='table table-bordered table-striped'>");
+
+recapHtml.append("<thead><tr>");
+
+recapHtml.append("<th></th>");
+recapHtml.append("<th>Nombres</th>");
+
+for (int i = 0; i < nbSommes; i++) {
+    recapHtml.append("<th>")
+             .append(enteteRecap[i + 2])
+             .append("</th>");
+}
+
+recapHtml.append("</tr></thead>");
+recapHtml.append("<tbody>");
+
+for (int ligne = 0; ligne < 2; ligne++) {
+
+    recapHtml.append("<tr>");
+
+    for (int colonne = 0; colonne < nbSommes + 2; colonne++) {
+
+        recapHtml.append("<td>")
+                 .append(donneesRecap[ligne][colonne])
+                 .append("</td>");
+    }
+
+    recapHtml.append("</tr>");
+}
+
+recapHtml.append("</tbody></table></div>");
     Map<String,String> lienTab=new HashMap();
     lienTab.put("modifier",pr.getLien() + "?but=vente/vente-modif.jsp");
     lienTab.put("Valider",pr.getLien() + "?&classe=vente.Vente&but=apresTarif.jsp&bute=vente/vente-fiche.jsp&acte=valider"+pr.getFormu().getChamp("id").getValeur()+"");
@@ -199,7 +280,7 @@ System.out.println("REPERE 3 : taux = " + tauxDeChange);
     String[] colonneLien = {"id"};
     String[] enteteRecap = {"","Nombres","Somme des montants TTC","Somme des montants pay&eacute;s","Somme des montants restants","Somme TTC (Ar)","Somme pay&eacute; (Ar)","Somme restant (Ar)"};
      
-    pr.getTableauRecap().setLibeEntete(enteteRecap);
+  
    
     pr.getTableau().setLien(lienTableau);
     pr.getTableau().setColonneLien(colonneLien);
@@ -287,7 +368,7 @@ System.out.println("REPERE 3 : taux = " + tauxDeChange);
 
         </form>
         <%
-            out.println(pr.getTableauRecap().getHtml());%>
+            out.println(recapHtml.toString());
         <br>
 
         <%
