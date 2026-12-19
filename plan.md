@@ -35,14 +35,14 @@
 
 - [ X] **6. 17h30–17h40 · Pause** *(10 min)*
 
-- [ ] **7. 17h40–18h40 · Pages JSP** *(1 h)*
-  - [ ] Page 1 : saisie.
-  - [ ] Page 2 : plan d'amortissement.
-  - [ ] Page 3 : composition.
+- [ X ] **7. 17h40–18h40 · Pages JSP** *(1 h)*
+  - [  X] Page 1 : saisie.
+  - [ X ] Page 2 : plan d'amortissement.
+  - [  X] Page 3 : composition.
 
-- [ ] **8. 18h40–19h20 · Intégration** *(40 min)*
-  - [ ] Relier les JSP aux classes Java.
-  - [ ] Compiler avec Ant, déployer sur WildFly si possible.
+- [ X ] **8. 18h40–19h20 · Intégration** *(40 min)*
+  - [  X] Relier les JSP aux classes Java.
+  - [ X ] Compiler avec Ant, déployer sur WildFly si possible.
 
 - [ ] **9. 19h20–20h00 · Tests** *(40 min)*
   - [ ] Une immobilisation simple.
