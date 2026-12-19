@@ -1,0 +1,125 @@
+package immobilisation;
+
+import java.sql.Date;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.time.LocalDate; 
+import java.time.temporal.ChronoUnit;
+
+
+public class Immobilisation {
+    private int idImmobilisation;
+    private String designation;
+    private Date dateAcquisition;
+    private double valeurAcquisition;
+    private double valeurResiduelle;
+    private int dureeAmortissement;
+    private String modeAmortissement ;
+
+
+    public Immobilisation(){}
+
+    public Immobilisation (String designation, Date dateAcquisition,double valeurAcquisition,double valeurResiduelle,int dureeAmortissement,String modeAmortissement){
+        this.designation = designation;
+        this.dateAcquisition = dateAcquisition;
+        this.valeurAcquisition = valeurAcquisition;
+        this.valeurResiduelle = valeurResiduelle;
+        this.dureeAmortissement = dureeAmortissement;
+        this.modeAmortissement = modeAmortissement;
+    }
+
+    public int getIdImmobilisation() {
+        return idImmobilisation;
+    }
+
+    public void setIdImmobilisation(int idImmobilisation) {
+        this.idImmobilisation = idImmobilisation;
+    }
+
+    public String getDesignation() {
+        return designation;
+    }
+
+    public void setDesignation(String designation) {
+        this.designation = designation;
+    }
+
+    public Date getDateAcquisition() {
+        return dateAcquisition;
+    }
+
+    public void setDateAcquisition(Date dateAcquisition) {
+        this.dateAcquisition = dateAcquisition;
+    }
+
+    public double getValeurAcquisition() {
+        return valeurAcquisition;
+    }
+
+    public void setValeurAcquisition(double valeurAcquisition) {
+        this.valeurAcquisition = valeurAcquisition;
+    }
+
+    public double getValeurResiduelle() {
+        return valeurResiduelle;
+    }
+
+    public void setValeurResiduelle(double valeurResiduelle) {
+        this.valeurResiduelle = valeurResiduelle;
+    }
+
+    public int getDureeAmortissement() {
+        return dureeAmortissement;
+    }
+
+    public void setDureeAmortissement(int dureeAmortissement) {
+        this.dureeAmortissement = dureeAmortissement;
+    }
+
+    public String getModeAmortissement() {
+        return modeAmortissement;
+    }
+
+    public void setModeAmortissement(String modeAmortissement) {
+        this.modeAmortissement = modeAmortissement;
+    }
+
+
+    public Amortissement[] calculAmortissement() {
+        Amortissement[] amortissements = new Amortissement[dureeAmortissement + 1];
+        double montant = (this.valeurAcquisition - this.valeurResiduelle)/this.dureeAmortissement;
+        int anneeDebut = this.dateAcquisition.toLocalDate().getYear();
+        double cumule = 0;
+        LocalDate debut = dateAcquisition.toLocalDate();
+        LocalDate finAnnee = LocalDate.of( anneeDebut, 12, 31);
+        long joursRestants = ChronoUnit.DAYS.between(debut, finAnnee) + 1;
+        double prorata = joursRestants / 360.0;
+        System.out.println(joursRestants);
+
+        for (int i = 0; i < amortissements.length; i++) {
+            double montantfinale;
+            
+            if (i== 0) {
+                montantfinale = montant * prorata;
+            } else if (i== dureeAmortissement) {
+                montantfinale = montant - (montant * prorata);
+            } else {
+                montantfinale = montant;
+            }
+            
+            cumule = cumule + montantfinale;
+            double vnc = this.valeurAcquisition -  cumule;
+            int annee = anneeDebut + i ;
+
+            amortissements[i] = new Amortissement(annee, montantfinale, cumule, vnc);
+
+        }
+        
+    return amortissements; 
+}
+
+
+    
+
+    
+}
