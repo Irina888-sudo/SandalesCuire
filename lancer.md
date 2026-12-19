@@ -34,9 +34,8 @@ ant
 
 
 wildFly
-$env:JAVA_HOME = "D:\don't touch\jdk1.8.0_441"
-cd "D:\don't touch\wildfly-10.1.0.Final\bin"
-.\standalone.bat
+
+
 
 
 
