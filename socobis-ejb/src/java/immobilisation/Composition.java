@@ -19,7 +19,8 @@ public class Composition {
             Amortissement[] lignes = im.calculAmortissement();
 
             for(Amortissement a : lignes ){
-
+             
+                plan.put(a.getAnnee(), a.getMontant() + plan.getOrDefault(a.getAnnee(), 0.0) );
             }
         }
         return plan;

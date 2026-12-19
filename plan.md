@@ -29,11 +29,11 @@
   - [X ] Dernière année : ajuster pour finir sur la valeur résiduelle.
   - [X ] Vérifier avec un exemple fait à la main.
 
-- [ ] **5. 17h00–17h30 · Immobilisation composée** *(30 min)*
-  - [ ] Liste de plusieurs `Immobilisation`.
-  - [ ] Plan global : additionner les montants par année.
+- [X ] **5. 17h00–17h30 · Immobilisation composée** *(30 min)*
+  - [ X] Liste de plusieurs `Immobilisation`.
+  - [ X] Plan global : additionner les montants par année.
 
-- [ ] **6. 17h30–17h40 · Pause** *(10 min)*
+- [ X] **6. 17h30–17h40 · Pause** *(10 min)*
 
 - [ ] **7. 17h40–18h40 · Pages JSP** *(1 h)*
   - [ ] Page 1 : saisie.
