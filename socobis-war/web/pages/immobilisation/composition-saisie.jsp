@@ -1,6 +1,7 @@
 <%@ page pageEncoding="UTF-8" contentType="text/html; charset=UTF-8" %>
 <%
     String lien = (String) session.getValue("lien");
+    if (lien == null) lien = "module.jsp";
 %>
 <div class="content-wrapper">
     <h1 align="center">Composition</h1>

@@ -79,15 +79,6 @@ cd "D:\don't touch\wildfly-10.1.0.Final\bin"
 .\standalone.bat
 
 
-Alea : j'applique l'euro le plus recent  sur la recapitulation des  somme sur la page et tous les sommes  si la date est inferieur a aujourdh'ui
-
-Fichier touche : TauxDeCange
-
-Fonction toucher :  public static double getLastTaux(Connection c, String daty, String iddevise) throws Exception {
-        return getTauxAtDate(c, daty, iddevise);
-    }
-
-Affichage : VenteListe.jsp
 
 ---------------------------------------------------------------------------------
 
@@ -96,3 +87,4 @@ Affichage : VenteListe.jsp
 
 
 
+http://localhost:8080/socobis/pages/module.jsp?but=immobilisation/plan.jsp

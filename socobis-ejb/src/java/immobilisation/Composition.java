@@ -9,7 +9,7 @@ public class Composition {
     private List<Immobilisation> immobilisations = new ArrayList<>();
 
     public void ajouter(Immobilisation i){
-
+        immobilisations.add(i);
     }
 
     public Map<Integer, Double> planGlobal(){
