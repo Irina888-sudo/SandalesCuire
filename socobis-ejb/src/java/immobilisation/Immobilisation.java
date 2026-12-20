@@ -104,13 +104,20 @@ public class Immobilisation extends ClassEtat{
 
 
     public Amortissement[] calculAmortissement() {
+        if (dateAcquisition == null)
+        throw new IllegalArgumentException("La date d'acquisition est obligatoire.");
+        if (dureeAmortissement <= 0)
+         throw new IllegalArgumentException("La durée doit être supérieure à 0.");
+        if (valeurResiduelle > valeurAcquisition)
+        throw new IllegalArgumentException("La valeur résiduelle ne peut pas dépasser la valeur d'acquisition.");
+        
         Amortissement[] amortissements = new Amortissement[dureeAmortissement + 1];
         double montant = (this.valeurAcquisition - this.valeurResiduelle)/this.dureeAmortissement;
         int anneeDebut = this.dateAcquisition.toLocalDate().getYear();
         double cumule = 0;
         LocalDate debut = dateAcquisition.toLocalDate();
-        LocalDate finAnnee = LocalDate.of( anneeDebut, 12, 31);
-        long joursRestants = ChronoUnit.DAYS.between(debut, finAnnee) + 1;
+        LocalDate finAnnee = LocalDate.of( anneeDebut, 12, 30);
+        long joursRestants = ChronoUnit.DAYS.between(debut, finAnnee);
         double prorata = joursRestants / 360.0;
        
 
