@@ -27,7 +27,7 @@
         <% for (Amortissement a : lignes) { %>
             <tr>
                 <td><%= a.getAnnee() %></td>
-                <td><%= a.getMontant() %></td>
+                <td><%= a.montant() %></td>
                 <td><%= a.getCumule() %></td>
                 <td><%= a.getVnc() %></td>
             </tr>
