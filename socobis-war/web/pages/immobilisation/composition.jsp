@@ -4,6 +4,9 @@
 <%@ page import="java.util.*" %>
 <%
 try {
+
+    if (request.getParameterValues("designation") == null) throw new Exception("Passe par la page de saisie.");
+
     String[] designations = request.getParameterValues("designation");
     String[] dates        = request.getParameterValues("date");
     String[] acquisitions = request.getParameterValues("acquisition");
@@ -35,16 +38,24 @@ try {
 
     <table class="table table-bordered">
         <thead>
-            <tr><th>Année</th><th>Total amortissement</th></tr>
+            <tr><th>Année</th><th>Total amortissement</th><th>Total Cumul</th><th>Total VNC</th></tr>
         </thead>
         <tbody>
-        <% for (Map.Entry<Integer, Double> e : plan.entrySet()) { %>
-            <tr>
-                <td><%= e.getKey() %></td>
-                <td><%= String.format("%.2f", e.getValue()) %></td>
-            </tr>
-        <% } %>
-        </tbody>
+<%
+    double cumul = 0;
+    double totalAcqu = composition.totalAcquisition();
+    for (Map.Entry<Integer, Double> e : plan.entrySet()) {
+        cumul += e.getValue();
+        double totalVNC = totalAcqu - cumul;
+%>
+    <tr>
+        <td><%= e.getKey() %></td>
+        <td><%= String.format("%.2f", e.getValue()) %></td>
+        <td><%= String.format("%.2f", cumul) %></td>
+        <td><%= String.format("%.2f", totalVNC) %></td>
+    </tr>
+<% } %>
+</tbody>
     </table>
 </div>
 

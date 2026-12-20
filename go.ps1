@@ -34,11 +34,3 @@ ant -f "$projet\build.xml" deploy
 if ($LASTEXITCODE -ne 0) { Echec "ant deploy" }
 Write-Host "2/3 Deploy OK" -ForegroundColor Green
 
-# Étape 3/3 : Postgres, stop puis start (comme à la main)
-if (-not $SansDb) {
-    & "$pg\bin\pg_ctl.exe" stop -D $data -m fast -w
-    Start-Sleep -Seconds 2
-    & "$pg\bin\pg_ctl.exe" start -D $data -w -l "$data\demarrage.log"
-    if ($LASTEXITCODE -ne 0) { Echec "postgres (start)" }
-    Write-Host "3/3 Postgres OK" -ForegroundColor Green
-}

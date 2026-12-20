@@ -26,5 +26,13 @@ public class Composition {
         return plan;
     }
 
+    public double totalAcquisition(){
+        double total = 0;
+        for (Immobilisation im : immobilisations) {
+            total += im.getValeurAcquisition();
+        }
+        return total;
+    }
+
 
 }
