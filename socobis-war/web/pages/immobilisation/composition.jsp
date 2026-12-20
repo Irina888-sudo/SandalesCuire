@@ -36,7 +36,7 @@
         <% for (Map.Entry<Integer, Double> e : plan.entrySet()) { %>
             <tr>
                 <td><%= e.getKey() %></td>
-                <td><%= e.getValue() %></td>
+                <td><%= e.planGlobal() %></td>
             </tr>
         <% } %>
         </tbody>
