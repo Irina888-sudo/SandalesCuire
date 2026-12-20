@@ -130,14 +130,11 @@ public class Immobilisation extends ClassEtat{
             int annee = anneeDebut + i ;
 
             amortissements[i] = new Amortissement(annee, montantfinale, cumule, vnc);
-
         }
         
     return amortissements; 
 }
 
-
-    
 
     
 }
