@@ -1,14 +1,14 @@
 package immobilisation;
 
+import java.sql.Connection;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.time.LocalDate; 
-import java.time.temporal.ChronoUnit;
+import bean.ClassEtat;
 
 
-public class Immobilisation {
-    private int idImmobilisation;
+public class Immobilisation extends ClassEtat{
+    private String idImmobilisation;
     private String designation;
     private Date dateAcquisition;
     private double valeurAcquisition;
@@ -17,9 +17,12 @@ public class Immobilisation {
     private String modeAmortissement ;
 
 
-    public Immobilisation(){}
+    public Immobilisation(){
+        this.setNomTable("immobilisation");
+    }
 
     public Immobilisation (String designation, Date dateAcquisition,double valeurAcquisition,double valeurResiduelle,int dureeAmortissement,String modeAmortissement){
+        this();
         this.designation = designation;
         this.dateAcquisition = dateAcquisition;
         this.valeurAcquisition = valeurAcquisition;
@@ -28,11 +31,11 @@ public class Immobilisation {
         this.modeAmortissement = modeAmortissement;
     }
 
-    public int getIdImmobilisation() {
+    public String getIdImmobilisation() {
         return idImmobilisation;
     }
 
-    public void setIdImmobilisation(int idImmobilisation) {
+    public void setIdImmobilisation(String idImmobilisation) {
         this.idImmobilisation = idImmobilisation;
     }
 
@@ -84,6 +87,21 @@ public class Immobilisation {
         this.modeAmortissement = modeAmortissement;
     }
 
+    @Override
+    public String getTuppleID() {
+        return this.getIdImmobilisation();
+    }
+
+    @Override
+    public String getAttributIDName() {
+        return "idImmobilisation";
+    }
+
+    public void construirePK(Connection c) throws Exception {
+        this.preparePk("IMMO", "getseqimmobilisation");
+        super.construirePK(c);
+    }
+
 
     public Amortissement[] calculAmortissement() {
         Amortissement[] amortissements = new Amortissement[dureeAmortissement + 1];
@@ -94,7 +112,7 @@ public class Immobilisation {
         LocalDate finAnnee = LocalDate.of( anneeDebut, 12, 31);
         long joursRestants = ChronoUnit.DAYS.between(debut, finAnnee) + 1;
         double prorata = joursRestants / 360.0;
-        System.out.println(joursRestants);
+       
 
         for (int i = 0; i < amortissements.length; i++) {
             double montantfinale;

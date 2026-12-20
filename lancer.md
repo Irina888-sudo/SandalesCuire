@@ -87,4 +87,4 @@ cd "D:\don't touch\wildfly-10.1.0.Final\bin"
 
 
 
-http://localhost:8080/socobis/pages/module.jsp?but=immobilisation/plan.jsp
+module.jsp?but=immobilisation/immobilisation-saisie.jsp

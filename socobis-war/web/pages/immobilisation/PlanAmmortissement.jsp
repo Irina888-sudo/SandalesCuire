@@ -2,6 +2,7 @@
 <%@ page import="immobilisation.*" %>
 <%@ page import="java.sql.Date" %>
 <%
+    
     String designation = request.getParameter("designation");
     Date date = Date.valueOf(request.getParameter("date"));
     double acquisition = Double.parseDouble(request.getParameter("acquisition"));
@@ -27,7 +28,7 @@
         <% for (Amortissement a : lignes) { %>
             <tr>
                 <td><%= a.getAnnee() %></td>
-                <td><%= a.montant() %></td>
+                <td><%= a.getMontant() %></td>
                 <td><%= a.getCumule() %></td>
                 <td><%= a.getVnc() %></td>
             </tr>
