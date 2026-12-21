@@ -3,10 +3,13 @@
     String lien = (String) session.getValue("lien");
     if (lien == null) lien = "module.jsp";
 
-    String[] designations = {"Ordinateur", "Voiture", "Mobilier"};
-    String[] dates = {"2025-01-01", "2025-03-01", "2025-06-01"};
-    double[] acquisitions = {3000000, 15000000, 2000000};
-    int[] durees = {3, 5, 4};
+       String date = request.getParameter("___");
+    Object[] liste = new Object[0];
+    if (date != ___ && !date.isEmpty()) {
+        liste = CGenUtil.rechercher(new ___(), null, null,
+            " and dateAcquisition = DATE '" + java.sql.Date.valueOf(___) + "'"
+          + " and idImmobilisation not in (select ___ from composition_detail)");
+    }
 %>
 
 <div class="content-wrapper">

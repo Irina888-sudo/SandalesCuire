@@ -51,3 +51,57 @@
 
 ## Règle de priorité
 Si tu prends du retard : coupe d'abord le visuel des JSP. Ne saute jamais la vérification du calcul. À 19h20, tu passes aux tests, même si ce n'est pas parfait.
+
+
+
+# Plan 50 min : immobilisation composée
+
+Règles : biens de même date, cochés, nommés. Plan = somme des plans de chaque bien.
+Bloqué plus de 3 min ? Demander un indice.
+
+## 00:00 - 00:05 | Préparer
+- [ ] Vérifier la table `composition_detail`
+- [ ] Vider les anciens essais :
+```sql
+WITH d AS (DELETE FROM composition_detail RETURNING idcompose)
+DELETE FROM immobilisation WHERE idimmobilisation IN (SELECT idcompose FROM d);
+```
+- [ ] Créer 3 biens : 2 à la même date, 1 à une autre date
+
+## 00:05 - 00:18 | `CompositionService.java`
+Dossier : `socobis-ejb/src/java/immobilisation/`
+- [ ] Refuser moins de 2 ids
+- [ ] Ouvrir la connexion, `setAutoCommit(false)`
+- [ ] Boucle : chercher le bien, vérifier la date, additionner valeur et résiduelle, garder la durée max
+- [ ] `createObject` du composé
+- [ ] Insérer les liens dans `composition_detail`
+- [ ] `commit`, `rollback`, `close`
+
+## 00:18 - 00:29 | `composition-saisie.jsp`
+Dossier : `socobis-war/web/pages/immobilisation/`
+- [ ] Formulaire GET : date + Chercher (avec `hidden` `but`)
+- [ ] Liste des biens de cette date, ni composants ni composés
+- [ ] Formulaire POST : cases `ids`, date cachée, nom, Composer
+
+## 00:29 - 00:34 | `composition.jsp`
+- [ ] Lire désignation, date, ids, utilisateur
+- [ ] Appeler `composer(...)`
+- [ ] Rediriger vers `composition-plan.jsp&id=...`
+- [ ] Afficher l'erreur
+
+## 00:34 - 00:42 | `composition-plan.jsp`
+- [ ] Chercher les composants de l'id
+- [ ] Les ajouter dans `Composition`
+- [ ] `TreeMap` sur `planGlobal()` : montant, cumul, VNC
+- [ ] `composition-liste.jsp` : lien vers ce plan
+
+## 00:42 - 00:45 | Cacher les composants
+- [ ] `immobilisation-saisie.jsp` : `pr.setAWhere(...)` avant `creerObjetPage`
+
+## 00:45 - 00:50 | Tester et pousser
+- [ ] Lancer `go.ps1`
+- [ ] 2 biens cochés : composé créé, plan juste
+- [ ] 1 seul bien coché : erreur affichée
+- [ ] Composants cachés dans « Existant »
+- [ ] Dernière VNC = valeur résiduelle
+- [ ] `git add .` , `git commit -m "composition"` , `git push`
