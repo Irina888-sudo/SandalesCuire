@@ -102,23 +102,45 @@ public class Immobilisation extends ClassEtat{
         super.construirePK(c);
     }
 
+  
+    public double getNombrejourAnnee(int annee) {
+        if (annee % 400 == 0 || (annee % 4 == 0 && annee % 100 != 0)) {
+            return 366;
+        }
+    return 365;
+    }
+
+public double getNombrejourMois(int annee, int mois) {
+    if (mois == 2) {
+        return getNombrejourAnnee(annee) == 366 ? 29 : 28;
+    }
+    if (mois == 4 || mois == 6 || mois == 9 || mois == 11) {
+        return 30;
+    }
+    return 31;
+}
+    
+
 
     public Amortissement[] calculAmortissement() {
-        if (dateAcquisition == null)
-        throw new IllegalArgumentException("La date d'acquisition est obligatoire.");
-        if (dureeAmortissement <= 0)
-         throw new IllegalArgumentException("La durée doit être supérieure à 0.");
-        if (valeurResiduelle > valeurAcquisition)
-        throw new IllegalArgumentException("La valeur résiduelle ne peut pas dépasser la valeur d'acquisition.");
         
         Amortissement[] amortissements = new Amortissement[dureeAmortissement + 1];
         double montant = (this.valeurAcquisition - this.valeurResiduelle)/this.dureeAmortissement;
         int anneeDebut = this.dateAcquisition.toLocalDate().getYear();
         double cumule = 0;
+
         LocalDate debut = dateAcquisition.toLocalDate();
+        double joursRestants = getNombrejourMois(anneeDebut, debut.getMonthValue())
+        - debut.getDayOfMonth() + 1;
+
+
+        for (int mois = debut.getMonthValue() + 1; mois <= 12; mois++) {
+            joursRestants += getNombrejourMois(anneeDebut, mois);
+        }
         LocalDate finAnnee = LocalDate.of( anneeDebut, 12, 30);
-        long joursRestants = ChronoUnit.DAYS.between(debut, finAnnee);
-        double prorata = joursRestants / 360.0;
+
+       
+        double prorata = joursRestants / getNombrejourAnnee(anneeDebut);
        
 
         for (int i = 0; i < amortissements.length; i++) {
