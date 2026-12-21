@@ -42,6 +42,7 @@
         pr.setLien(lien);
         pr.setApres("immobilisation/immobilisation-saisie.jsp");
         pr.getFormu().getChamp("designation").setLibelle("designation");
+        pr.setAWhere(" and idImmobilisation not in (select idcomposant from composition_detail)");
         pr.creerObjetPage(libEntete, new String[0]);
         System.out.println("C");
 
