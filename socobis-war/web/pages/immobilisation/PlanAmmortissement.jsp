@@ -25,15 +25,32 @@ try {
             <tr><th>Année</th><th>Amortissement</th><th>Cumulé</th><th>VNC</th></tr>
         </thead>
         <tbody>
-        <% for (Amortissement a : lignes) { %>
+        <% 
+
+        double total = 0;
+        for (Amortissement a : lignes) { 
+         total += a.getMontant();
+
+        %>
             <tr>
                 <td><%= a.getAnnee() %></td>
                 <td><%= String.format("%.2f", a.getMontant()) %></td>
                 <td><%= String.format("%.2f", a.getCumule()) %></td>
                 <td><%= String.format("%.2f", a.getVnc()) %></td>
+            
+
             </tr>
         <% } %>
+
         </tbody>
+        <tfoot>
+    <tr>
+        <th>TOTAL</th>
+        <th><%= String.format("%.2f", total) %></th>
+        <th></th>
+        <th></th>
+    </tr>
+</tfoot>
     </table>
 </div>
 <%
